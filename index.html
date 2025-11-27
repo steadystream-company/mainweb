@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEADY STREAM | Global Alcohol Supply Chain</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Noto Serif SC"', 'serif'],
+            sans: ['"Montserrat"', '"Noto Sans SC"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              gold: '#C5A059',
+              dark: '#1A1A18',
+              cream: '#F2F0EB',
+              gray: '#4A4A48',
+              green: '#2C3E33'
+            }
+          },
+          animation: {
+            'fade-in-down': 'fadeInDown 0.5s ease-out',
+            'fade-in-up': 'fadeInUp 1s ease-out forwards',
+            'expand-width': 'expandWidth 1s ease-out forwards',
+            'slow-zoom': 'slowZoom 20s infinite alternate',
+          },
+          keyframes: {
+            fadeInDown: {
+              '0%': { opacity: '0', transform: 'translateY(-20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            expandWidth: {
+              '0%': { width: '0%' },
+              '100%': { width: '100%' }
+            },
+            slowZoom: {
+              '0%': { transform: 'scale(1.05)' },
+              '100%': { transform: 'scale(1.2)' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth scrolling for anchor links */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2F0EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1A1A18;
+    }
+    
+    /* Animation delays */
+    .delay-100 {
+      animation-delay: 0.1s;
+    }
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+    .delay-300 {
+      animation-delay: 0.3s;
+    }
+    .delay-500 {
+      animation-delay: 0.5s;
+    }
+    
+    /* Additional custom styles */
+    .scroll-mt-28 {
+      scroll-margin-top: 7rem;
+    }
+  </style>
+</head>
+<body class="bg-brand-cream text-brand-dark antialiased selection:bg-brand-gold selection:text-white">
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-[100] transition-all duration-500 ease-in-out bg-transparent text-white py-8">
+    <div class="container mx-auto px-6 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#" class="font-serif text-2xl tracking-[0.2em] font-bold uppercase relative group flex items-center gap-2">
+        <span class="text-white">STEADY</span>
+        <span class="text-brand-gold">STREAM</span>
+        <span class="absolute -bottom-2 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full bg-white"></span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-12">
+        <a href="#about" class="text-xs font-sans font-bold tracking-[0.15em] uppercase hover:text-brand-gold transition-colors duration-300 text-white/90 philosophy-link">Philosophy</a>
+        <a href="#team" class="text-xs font-sans font-bold tracking-[0.15em] uppercase hover:text-brand-gold transition-colors duration-300 text-white/90 service-link">Service</a>
+        <a href="#portfolio" class="text-xs font-sans font-bold tracking-[0.15em] uppercase hover:text-brand-gold transition-colors duration-300 text-white/90 portfolio-link">Portfolio</a>
+        <a href="#brands" class="text-xs font-sans font-bold tracking-[0.15em] uppercase hover:text-brand-gold transition-colors duration-300 text-white/90 brands-link">Brands & Clients</a>
+        <a href="#contact" class="text-xs font-sans font-bold tracking-[0.15em] uppercase hover:text-brand-gold transition-colors duration-300 text-white/90 contact-link">AI Consultant</a>
+        
+        <!-- Language Switcher Desktop -->
+        <button id="language-toggle-desktop" class="text-xs font-sans font-bold tracking-[0.15em] uppercase border border-current px-3 py-1 hover:bg-brand-gold hover:border-brand-gold hover:text-white transition-all duration-300 text-white border-white/50">
+          中
+        </button>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button id="mobile-menu-toggle" class="md:hidden focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="absolute top-full left-0 w-full bg-brand-cream text-brand-dark p-6 shadow-lg md:hidden hidden flex-col items-center space-y-6 animate-fade-in-down border-t border-brand-dark/5">
+      <a href="#about" class="text-sm font-sans font-bold tracking-widest uppercase mobile-philosophy-link">Philosophy</a>
+      <a href="#team" class="text-sm font-sans font-bold tracking-widest uppercase mobile-service-link">Service</a>
+      <a href="#portfolio" class="text-sm font-sans font-bold tracking-widest uppercase mobile-portfolio-link">Portfolio</a>
+      <a href="#brands" class="text-sm font-sans font-bold tracking-widest uppercase mobile-brands-link">Brands & Clients</a>
+      <a href="#contact" class="text-sm font-sans font-bold tracking-widest uppercase mobile-contact-link">AI Consultant</a>
+      <!-- Language Switcher Mobile -->
+      <button id="language-toggle-mobile" class="text-sm font-sans font-bold tracking-widest uppercase text-brand-gold mt-4">
+        Switch to 中文
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <div class="relative h-screen w-full overflow-hidden">
+      <!-- Background Image -->
+      <div 
+        class="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transform scale-105 animate-slow-zoom"
+        style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop&fm=webp&dpr=2'); filter: brightness(0.35) contrast(1.15) saturate(0.8);">
+      </div>
+      
+      <!-- Overlay Gradient -->
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/40 to-brand-dark/80"></div>
+
+      <!-- Content -->
+      <div class="relative z-10 h-full flex flex-col justify-center items-center text-center text-white px-4">
+        <p class="font-sans text-xs md:text-sm tracking-[0.3em] uppercase mb-6 text-brand-gold animate-fade-in-up tagline">
+          Global Alcohol Supply Chain
+        </p>
+        <h1 class="font-serif text-4xl md:text-6xl mb-6 animate-fade-in-up delay-100 hero-title">
+          Flowing Excellence in Every Drop
+        </h1>
+        <p class="font-sans text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up delay-200 hero-text">
+          Connecting the world's finest distilleries and vineyards with the markets that crave them. Authentic. Efficient. Steady.
+        </p>
+        <a href="#portfolio" class="mt-12 px-8 py-3 border border-white/30 text-xs font-bold tracking-[0.2em] uppercase hover:bg-brand-gold hover:border-brand-gold hover:text-white transition-all duration-500 animate-fade-in-up delay-500 backdrop-blur-sm cursor-pointer shadow-lg hover:shadow-brand-gold/20 hero-button">
+          Explore Our Portfolio
+        </a>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce cursor-pointer group" onclick="scrollToSection('about')">
+        <span class="text-[10px] tracking-widest uppercase mb-2 text-white/60 group-hover:text-white transition-colors">Scroll</span>
+        <div class="w-[1px] h-12 bg-gradient-to-b from-white to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 bg-brand-cream relative scroll-mt-28">
+      <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+        <!-- Text Side -->
+        <div class="order-2 md:order-1">
+          <span class="block text-brand-gold text-xs font-bold tracking-[0.25em] uppercase mb-4 about-label">
+            Our Philosophy
+          </span>
+          <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mb-8 leading-tight about-title">
+            The Art of <br/>
+            <span class="italic text-brand-gray">Seamless Logistics</span>
+          </h2>
+          <p class="font-sans text-brand-gray/80 leading-loose mb-6 font-light about-p1">
+            At STEADY STREAM, we believe that the journey of a bottle is as important as its contents. From the rolling hills of Bordeaux to the bustling nightlife of Shanghai, we ensure integrity in every step of the supply chain.
+          </p>
+          <p class="font-sans text-brand-gray/80 leading-loose mb-8 font-light about-p2">
+            We specialize in end-to-end solutions for wines, spirits, and beverages, combining traditional care with modern efficiency.
+          </p>
+        </div>
+
+        <!-- Image Side -->
+        <div class="order-1 md:order-2 relative">
+          <div class="aspect-[4/5] bg-gray-200 overflow-hidden relative">
+            <img 
+              src="https://images.unsplash.com/photo-1471180625745-944903837c22?q=80&w=800&auto=format&fit=crop&fm=webp&dpr=2" 
+              alt="Barley field texture" 
+              class="w-full h-full object-cover transition-all duration-1000 ease-out"
+              loading="lazy"
+            />
+            <!-- Floating Badge -->
+            <div class="absolute -bottom-6 -left-6 bg-brand-dark text-white p-6 md:p-8 max-w-[200px]">
+              <p class="font-serif text-2xl italic">Est. 2015</p>
+              <p class="text-[10px] tracking-widest uppercase mt-2 text-brand-gold">Global Trade</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-24 bg-white scroll-mt-28">
+      <div class="container mx-auto px-6">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 pb-8 border-b border-brand-dark/10">
+          <div class="max-w-2xl">
+            <span class="block text-brand-gold text-xs font-bold tracking-[0.25em] uppercase mb-4 team-subtitle">
+              Organization
+            </span>
+            <h2 class="font-serif text-4xl md:text-5xl text-brand-dark leading-tight team-title">
+              Service Architecture
+            </h2>
+          </div>
+          <p class="mt-6 md:mt-0 max-w-md font-sans text-brand-gray/80 font-light leading-relaxed text-sm md:text-right team-description">
+            Our team is structured to ensure precision at every stage of the supply chain.
+          </p>
+        </div>
+
+        <!-- Architecture Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-brand-dark/10">
+          <!-- Pillar 1 -->
+          <div class="group relative p-8 md:p-10 border-r border-b border-brand-dark/10 hover:bg-brand-cream/30 transition-colors duration-500">
+            <!-- Animated Accent Line -->
+            <div class="absolute top-0 left-0 w-full h-[2px] bg-brand-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+
+            <!-- Number/ID -->
+            <span class="block text-brand-gold/40 text-4xl font-serif font-bold opacity-30 group-hover:opacity-100 transition-opacity duration-300 mb-8 pillar-number">
+              01
+            </span>
+
+            <!-- Role Title -->
+            <div class="mb-6">
+              <span class="block text-xs font-sans font-bold uppercase tracking-widest text-brand-gray mb-2 pillar-role">
+                The Hunters
+              </span>
+              <h3 class="font-serif text-2xl text-brand-dark group-hover:text-brand-gold transition-colors duration-300 pillar-title">
+                Global Sourcing
+              </h3>
+            </div>
+
+            <!-- Description -->
+            <p class="font-sans text-xs text-brand-gray/70 leading-relaxed mb-8 min-h-[5em] pillar-description">
+              A network of sommeliers and buyers stationed in key regions (France, Scotland, Chile) to secure allocations and verify authenticity.
+            </p>
+
+            <!-- Feature List -->
+            <ul class="space-y-3">
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[50ms]"></span>
+                Origin Verification
+              </li>
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[100ms]"></span>
+                Exclusive Allocations
+              </li>
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[150ms]"></span>
+                Quality Control
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="group relative p-8 md:p-10 border-r border-b border-brand-dark/10 hover:bg-brand-cream/30 transition-colors duration-500">
+            <!-- Animated Accent Line -->
+            <div class="absolute top-0 left-0 w-full h-[2px] bg-brand-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+
+            <!-- Number/ID -->
+            <span class="block text-brand-gold/40 text-4xl font-serif font-bold opacity-30 group-hover:opacity-100 transition-opacity duration-300 mb-8 pillar-number">
+              02
+            </span>
+
+            <!-- Role Title -->
+            <div class="mb-6">
+              <span class="block text-xs font-sans font-bold uppercase tracking-widest text-brand-gray mb-2 pillar-role">
+                The Architects
+              </span>
+              <h3 class="font-serif text-2xl text-brand-dark group-hover:text-brand-gold transition-colors duration-300 pillar-title">
+                Operations Hub
+              </h3>
+            </div>
+
+            <!-- Description -->
+            <p class="font-sans text-xs text-brand-gray/70 leading-relaxed mb-8 min-h-[5em] pillar-description">
+              Our logistics control tower managing cold-chain integrity, warehousing, and inventory rotation with military precision.
+            </p>
+
+            <!-- Feature List -->
+            <ul class="space-y-3">
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[50ms]"></span>
+                Cold Chain Logic
+              </li>
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[100ms]"></span>
+                Inventory Mgmt
+              </li>
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[150ms]"></span>
+                Global Freight
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="group relative p-8 md:p-10 border-r border-b border-brand-dark/10 hover:bg-brand-cream/30 transition-colors duration-500">
+            <!-- Animated Accent Line -->
+            <div class="absolute top-0 left-0 w-full h-[2px] bg-brand-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+
+            <!-- Number/ID -->
+            <span class="block text-brand-gold/40 text-4xl font-serif font-bold opacity-30 group-hover:opacity-100 transition-opacity duration-300 mb-8 pillar-number">
+              03
+            </span>
+
+            <!-- Role Title -->
+            <div class="mb-6">
+              <span class="block text-xs font-sans font-bold uppercase tracking-widest text-brand-gray mb-2 pillar-role">
+                The Guardians
+              </span>
+              <h3 class="font-serif text-2xl text-brand-dark group-hover:text-brand-gold transition-colors duration-300 pillar-title">
+                Compliance Bureau
+              </h3>
+            </div>
+
+            <!-- Description -->
+            <p class="font-sans text-xs text-brand-gray/70 leading-relaxed mb-8 min-h-[5em] pillar-description">
+              Navigating the complex landscape of customs, excise duties, and import regulations to ensure zero-delay clearance.
+            </p>
+
+            <!-- Feature List -->
+            <ul class="space-y-3">
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[50ms]"></span>
+                Customs Clearance
+              </li>
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[100ms]"></span>
+                Regulatory Advise
+              </li>
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[150ms]"></span>
+                Label Compliance
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="group relative p-8 md:p-10 border-r border-b border-brand-dark/10 hover:bg-brand-cream/30 transition-colors duration-500">
+            <!-- Animated Accent Line -->
+            <div class="absolute top-0 left-0 w-full h-[2px] bg-brand-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+
+            <!-- Number/ID -->
+            <span class="block text-brand-gold/40 text-4xl font-serif font-bold opacity-30 group-hover:opacity-100 transition-opacity duration-300 mb-8 pillar-number">
+              04
+            </span>
+
+            <!-- Role Title -->
+            <div class="mb-6">
+              <span class="block text-xs font-sans font-bold uppercase tracking-widest text-brand-gray mb-2 pillar-role">
+                The Catalysts
+              </span>
+              <h3 class="font-serif text-2xl text-brand-dark group-hover:text-brand-gold transition-colors duration-300 pillar-title">
+                Market Growth
+              </h3>
+            </div>
+
+            <!-- Description -->
+            <p class="font-sans text-xs text-brand-gray/70 leading-relaxed mb-8 min-h-[5em] pillar-description">
+              Connecting brands with the right channels—from high-end HoReCa to mass retail networks across Asia.
+            </p>
+
+            <!-- Feature List -->
+            <ul class="space-y-3">
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[50ms]"></span>
+                Channel Strategy
+              </li>
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[100ms]"></span>
+                Brand Activation
+              </li>
+              <li class="flex items-center text-xs font-sans text-brand-dark font-medium uppercase tracking-wide pillar-feature">
+                <span class="w-1.5 h-1.5 bg-brand-gold rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-[150ms]"></span>
+                Data Analytics
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-brand-cream scroll-mt-28">
+      <div class="container mx-auto px-6">
+        <!-- Header -->
+        <div class="text-center mb-20">
+          <span class="block text-brand-gold text-xs font-bold tracking-[0.25em] uppercase mb-4 portfolio-subtitle">
+            Our Expertise
+          </span>
+          <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mb-6 portfolio-title">
+            Curated Supply Chain
+          </h2>
+        </div>
+
+        <!-- Categories Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-0.5">
+          <!-- Category 1 -->
+          <div class="relative group overflow-hidden aspect-[3/4] bg-brand-dark/5 w-full">
+            <img 
+              src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=800&auto=format&fit=crop&fm=webp&dpr=2" 
+              alt="Fine Wines" 
+              class="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110 opacity-90 group-hover:opacity-100"
+              loading="lazy"
+            />
+            
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/50 transition-colors duration-500"></div>
+
+            <!-- Content -->
+            <div class="absolute inset-0 p-8 flex flex-col justify-end text-white">
+              <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <span class="block text-[10px] tracking-[0.2em] uppercase text-brand-gold mb-2 opacity-80 group-hover:opacity-100 category-tag">
+                  Vineyard to Table
+                </span>
+                <h3 class="font-serif text-2xl md:text-3xl mb-3 category-title">
+                  Fine Wines
+                </h3>
+                <p class="font-sans text-xs text-stone-200 leading-relaxed max-w-xs opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-auto transition-all duration-500 delay-100 category-description">
+                  Curated selection from the world's most prestigious vineyards, ensuring provenance and quality.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="relative group overflow-hidden aspect-[3/4] bg-brand-dark/5 w-full">
+            <img 
+              src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=800&auto=format&fit=crop&fm=webp&dpr=2" 
+              alt="Premium Spirits" 
+              class="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110 opacity-90 group-hover:opacity-100"
+              loading="lazy"
+            />
+            
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/50 transition-colors duration-500"></div>
+
+            <!-- Content -->
+            <div class="absolute inset-0 p-8 flex flex-col justify-end text-white">
+              <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <span class="block text-[10px] tracking-[0.2em] uppercase text-brand-gold mb-2 opacity-80 group-hover:opacity-100 category-tag">
+                  The Spirit of Craft
+                </span>
+                <h3 class="font-serif text-2xl md:text-3xl mb-3 category-title">
+                  Premium Spirits
+                </h3>
+                <p class="font-sans text-xs text-stone-200 leading-relaxed max-w-xs opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-auto transition-all duration-500 delay-100 category-description">
+                  Global sourcing of rare whiskies, cognacs, and artisanal spirits for the discerning palate.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="relative group overflow-hidden aspect-[3/4] bg-brand-dark/5 w-full">
+            <img 
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop&fm=webp&dpr=2" 
+              alt="Chinese Baijiu" 
+              class="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110 opacity-90 group-hover:opacity-100"
+              loading="lazy"
+            />
+            
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/50 transition-colors duration-500"></div>
+
+            <!-- Content -->
+            <div class="absolute inset-0 p-8 flex flex-col justify-end text-white">
+              <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <span class="block text-[10px] tracking-[0.2em] uppercase text-brand-gold mb-2 opacity-80 group-hover:opacity-100 category-tag">
+                  Heritage & Legacy
+                </span>
+                <h3 class="font-serif text-2xl md:text-3xl mb-3 category-title">
+                  Chinese Baijiu
+                </h3>
+                <p class="font-sans text-xs text-stone-200 leading-relaxed max-w-xs opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-auto transition-all duration-500 delay-100 category-description">
+                  Bridging culture with supply chain efficiency for top-tier Chinese Baijiu brands.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 4 -->
+          <div class="relative group overflow-hidden aspect-[3/4] bg-brand-dark/5 w-full">
+            <img 
+              src="https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?q=80&w=800&auto=format&fit=crop&fm=webp&dpr=2" 
+              alt="Craft Beer" 
+              class="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110 opacity-90 group-hover:opacity-100"
+              loading="lazy"
+            />
+            
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/50 transition-colors duration-500"></div>
+
+            <!-- Content -->
+            <div class="absolute inset-0 p-8 flex flex-col justify-end text-white">
+              <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <span class="block text-[10px] tracking-[0.2em] uppercase text-brand-gold mb-2 opacity-80 group-hover:opacity-100 category-tag">
+                  Hops & History
+                </span>
+                <h3 class="font-serif text-2xl md:text-3xl mb-3 category-title">
+                  Craft Beer
+                </h3>
+                <p class="font-sans text-xs text-stone-200 leading-relaxed max-w-xs opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-auto transition-all duration-500 delay-100 category-description">
+                  Cold chain logistics for craft breweries, maintaining freshness from tank to tap.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 5 -->
+          <div class="relative group overflow-hidden aspect-[3/4] bg-brand-dark/5 w-full">
+            <img 
+              src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=800&auto=format&fit=crop&fm=webp&dpr=2" 
+              alt="Trendy Beverages" 
+              class="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110 opacity-90 group-hover:opacity-100"
+              loading="lazy"
+            />
+            
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-brand-dark/20 group-hover:bg-brand-dark/50 transition-colors duration-500"></div>
+
+            <!-- Content -->
+            <div class="absolute inset-0 p-8 flex flex-col justify-end text-white">
+              <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <span class="block text-[10px] tracking-[0.2em] uppercase text-brand-gold mb-2 opacity-80 group-hover:opacity-100 category-tag">
+                  The New Wave
+                </span>
+                <h3 class="font-serif text-2xl md:text-3xl mb-3 category-title">
+                  Trendy Beverages
+                </h3>
+                <p class="font-sans text-xs text-stone-200 leading-relaxed max-w-xs opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-auto transition-all duration-500 delay-100 category-description">
+                  Innovative non-alcoholic solutions and trendy mixers for the modern market.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands & Clients Section -->
+    <section id="brands" class="py-24 bg-brand-cream border-t border-brand-dark/5 scroll-mt-28">
+      <div class="container mx-auto px-6">
+        <!-- Brands Section -->
+        <div class="mb-20">
+          <div class="text-center mb-12">
+            <h3 class="font-serif text-3xl text-brand-dark italic mb-2 brands-title">Our Trusted Brands</h3>
+            <div class="w-12 h-[1px] bg-brand-gold mx-auto"></div>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-12">
+            <!-- Brand 1 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                KK
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                Koskenkorva
+              </span>
+            </div>
+            
+            <!-- Brand 2 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                干
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                干露酒厂
+              </span>
+            </div>
+            
+            <!-- Brand 3 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                崃
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                崃州蒸馏厂
+              </span>
+            </div>
+            
+            <!-- Brand 4 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                露
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                露森雷司令
+              </span>
+            </div>
+            
+            <!-- Brand 5 - 云雾之湾 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                云
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                云雾之湾
+              </span>
+            </div>
+            
+            <!-- Brand 6 - 磨喝乐 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                磨
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                磨喝乐
+              </span>
+            </div>
+            
+            <!-- Brand 7 - 超级植觉 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                超
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                超级植觉
+              </span>
+            </div>
+            
+            <!-- Brand 8 - 观云 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                观
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                观云
+              </span>
+            </div>
+            
+            <!-- Brand 9 - 狼园 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                狼
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                狼园
+              </span>
+            </div>
+            
+            <!-- Brand 10 - 布鲁大师 -->
+            <div class="group flex flex-col items-center justify-center p-8 border border-transparent hover:border-brand-dark/10 transition-all duration-500">
+              <div class="w-20 h-20 rounded-full border border-brand-dark/20 flex items-center justify-center font-serif text-2xl text-brand-dark/60 group-hover:text-brand-dark group-hover:border-brand-dark transition-all duration-300">
+                布
+              </div>
+              <span class="mt-4 font-sans text-xs font-bold tracking-widest uppercase text-brand-gray group-hover:text-brand-dark brand-name">
+                布鲁大师
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clients Section - Slightly different layout -->
+        <div class="bg-white p-12 md:p-16">
+          <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+            <h3 class="font-serif text-2xl text-brand-dark italic clients-title">Distinguished Clients</h3>
+            <span class="text-xs font-sans text-brand-gray/60 mt-2 md:mt-0 clients-subtitle">SERVING GLOBAL MARKETS</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-8 opacity-70">
+            <!-- Client 1 - 京东 -->
+            <div class="text-center">
+              <h4 class="font-serif text-lg text-brand-dark font-bold client-name">京东</h4>
+              <span class="text-[10px] text-brand-gold uppercase tracking-widest client-role">Global Partner</span>
+            </div>
+            
+            <!-- Client 2 - 美团 -->
+            <div class="text-center">
+              <h4 class="font-serif text-lg text-brand-dark font-bold client-name">美团</h4>
+              <span class="text-[10px] text-brand-gold uppercase tracking-widest client-role">Global Partner</span>
+            </div>
+            
+            <!-- Client 3 - 朴朴 -->
+            <div class="text-center">
+              <h4 class="font-serif text-lg text-brand-dark font-bold client-name">朴朴</h4>
+              <span class="text-[10px] text-brand-gold uppercase tracking-widest client-role">Global Partner</span>
+            </div>
+            
+            <!-- Client 4 - 盒马 -->
+            <div class="text-center">
+              <h4 class="font-serif text-lg text-brand-dark font-bold client-name">盒马</h4>
+              <span class="text-[10px] text-brand-gold uppercase tracking-widest client-role">Global Partner</span>
+            </div>
+            
+            <!-- Client 5 - 711 -->
+            <div class="text-center">
+              <h4 class="font-serif text-lg text-brand-dark font-bold client-name">711</h4>
+              <span class="text-[10px] text-brand-gold uppercase tracking-widest client-role">Global Partner</span>
+            </div>
+            
+            <!-- Client 6 - 美宜佳 -->
+            <div class="text-center">
+              <h4 class="font-serif text-lg text-brand-dark font-bold client-name">美宜佳</h4>
+              <span class="text-[10px] text-brand-gold uppercase tracking-widest client-role">Global Partner</span>
+            </div>
+            
+            <!-- Client 7 - 小柴购 -->
+            <div class="text-center">
+              <h4 class="font-serif text-lg text-brand-dark font-bold client-name">小柴购</h4>
+              <span class="text-[10px] text-brand-gold uppercase tracking-widest client-role">Global Partner</span>
+            </div>
+            
+            <!-- Client 8 - 松鼠便利 -->
+            <div class="text-center">
+              <h4 class="font-serif text-lg text-brand-dark font-bold client-name">松鼠便利</h4>
+              <span class="text-[10px] text-brand-gold uppercase tracking-widest client-role">Global Partner</span>
+            </div>
+            
+            <!-- Client 9 - 永辉 -->
+            <div class="text-center">
+              <h4 class="font-serif text-lg text-brand-dark font-bold client-name">永辉</h4>
+              <span class="text-[10px] text-brand-gold uppercase tracking-widest client-role">Global Partner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact AI Section -->
+    <section id="contact" class="py-24 bg-brand-green text-brand-cream relative overflow-hidden scroll-mt-28">
+      <!-- Decorative Texture -->
+      <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold/5 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3"></div>
+
+      <div class="container mx-auto px-6 relative z-10 max-w-4xl">
+        <div class="text-center mb-12">
+          <span class="block text-brand-gold text-xs font-bold tracking-[0.25em] uppercase mb-4 contact-subtitle">
+            AI Concierge
+          </span>
+          <h2 class="font-serif text-4xl md:text-5xl mb-6 contact-title">
+            Ask Our Supply Chain Consultant
+          </h2>
+          <p class="font-sans text-white/70 font-light max-w-lg mx-auto contact-description">
+            Powered by Gemini, our AI assistant can answer questions about our logistics, sourcing capabilities, and service regions.
+          </p>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 md:p-12 rounded-sm shadow-2xl">
+          <form id="ai-form" class="mb-8">
+            <div class="relative">
+              <input 
+                type="text" 
+                id="ai-query"
+                placeholder="Ex: Do you source wines from Bordeaux?"
+                class="w-full bg-transparent border-b border-white/30 text-xl md:text-2xl font-serif italic py-4 placeholder-white/30 focus:outline-none focus:border-brand-gold transition-colors text-white"
+              />
+              <button 
+                type="submit"
+                id="ai-submit"
+                class="absolute right-0 bottom-4 text-brand-gold hover:text-white transition-colors disabled:opacity-50"
+              >
+                <svg id="send-icon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+                <svg id="loading-spinner" class="animate-spin h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <div id="ai-response" class="hidden animate-fade-in-up">
+            <div class="flex items-start space-x-4">
+              <div class="w-8 h-8 rounded-full bg-brand-gold flex items-center justify-center flex-shrink-0 mt-1">
+                <span class="font-serif font-bold text-brand-dark">AI</span>
+              </div>
+              <div class="flex-1">
+                <p id="response-text" class="font-sans text-lg font-light leading-relaxed text-white/90">
+                  <!-- AI response will appear here -->
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-dark text-white/60 py-16 border-t border-white/10">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-12 mb-16">
+        <div class="md:col-span-1">
+          <div class="font-serif text-2xl tracking-[0.2em] font-bold uppercase flex items-center gap-2 mb-6">
+            <span class="text-white">STEADY</span>
+            <span class="text-brand-gold">STREAM</span>
+          </div>
+          <address class="not-italic font-sans text-sm font-light leading-loose">
+            Building B, No. 22 Nanbin Road,<br/>
+            Nan'an District,<br/>
+            Chongqing, China
+          </address>
+        </div>
+
+        <div class="md:col-span-1">
+          <h5 class="text-white text-xs font-bold tracking-widest uppercase mb-6 footer-explore-title">Explore</h5>
+          <ul class="space-y-4 font-sans text-sm">
+            <li><a href="#about" class="hover:text-brand-gold transition-colors footer-philosophy-link">Philosophy</a></li>
+            <li><a href="#team" class="hover:text-brand-gold transition-colors footer-service-link">Service</a></li>
+            <li><a href="#portfolio" class="hover:text-brand-gold transition-colors footer-portfolio-link">Portfolio</a></li>
+            <li><a href="#brands" class="hover:text-brand-gold transition-colors footer-brands-link">Brands & Clients</a></li>
+            <li><a href="#contact" class="hover:text-brand-gold transition-colors footer-contact-link">AI Consultant</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-1">
+          <h5 class="text-white text-xs font-bold tracking-widest uppercase mb-6 footer-contact-title">Contact</h5>
+          <ul class="space-y-4 font-sans text-sm">
+            <li><a href="mailto:ipt@steadystream.cn" class="hover:text-brand-gold transition-colors footer-email">ipt@steadystream.cn</a></li>
+            <li class="footer-phone">400 8848 756</li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-1">
+          <h5 class="text-white text-xs font-bold tracking-widest uppercase mb-6 footer-newsletter-title">Newsletter</h5>
+          <div class="flex border-b border-white/20 pb-2">
+            <input type="email" placeholder="Your Email" class="bg-transparent w-full focus:outline-none text-white placeholder-white/40 font-sans text-sm footer-newsletter-input" />
+            <button class="text-brand-gold text-xs uppercase font-bold hover:text-white transition-colors footer-newsletter-button">Join</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-sans tracking-widest">
+        <p>&copy; <span id="current-year"></span> STEADY STREAM. <span class="footer-rights">All Rights Reserved.</span></p>
+        <div class="space-x-6 mt-4 md:mt-0">
+          <a href="#" class="hover:text-white transition-colors footer-privacy">Privacy</a>
+          <a href="#" class="hover:text-white transition-colors footer-terms">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.remove('bg-transparent', 'text-white', 'py-8');
+        navbar.classList.add('bg-brand-cream/95', 'backdrop-blur-xl', 'text-brand-dark', 'shadow-md', 'py-4');
+        
+        // Update logo colors
+        document.querySelector('.logo-steady').classList.remove('text-white');
+        document.querySelector('.logo-steady').classList.add('text-brand-dark');
+        
+        // Update desktop menu links
+        document.querySelectorAll('.philosophy-link, .service-link, .portfolio-link, .brands-link, .clients-link, .contact-link').forEach(link => {
+          link.classList.add('text-brand-gray');
+          link.classList.remove('text-white/90');
+        });
+        
+        // Update language toggle
+        const langToggleDesktop = document.getElementById('language-toggle-desktop');
+        langToggleDesktop.classList.remove('text-white', 'border-white/50');
+        langToggleDesktop.classList.add('text-brand-dark', 'border-brand-dark/30');
+      } else {
+        navbar.classList.remove('bg-brand-cream/95', 'backdrop-blur-xl', 'text-brand-dark', 'shadow-md', 'py-4');
+        navbar.classList.add('bg-transparent', 'text-white', 'py-8');
+        
+        // Update logo colors
+        document.querySelector('.logo-steady').classList.remove('text-brand-dark');
+        document.querySelector('.logo-steady').classList.add('text-white');
+        
+        // Update desktop menu links
+        document.querySelectorAll('.philosophy-link, .service-link, .portfolio-link, .brands-link, .clients-link, .contact-link').forEach(link => {
+          link.classList.remove('text-brand-gray');
+          link.classList.add('text-white/90');
+        });
+        
+        // Update language toggle
+        const langToggleDesktop = document.getElementById('language-toggle-desktop');
+        langToggleDesktop.classList.remove('text-brand-dark', 'border-brand-dark/30');
+        langToggleDesktop.classList.add('text-white', 'border-white/50');
+      }
+    });
+    
+    // Mobile menu toggle
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      } else {
+        menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+      }
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      });
+    });
+    
+    // Language toggle functionality
+    let currentLanguage = 'en';
+    
+    document.getElementById('language-toggle-desktop').addEventListener('click', toggleLanguage);
+    document.getElementById('language-toggle-mobile').addEventListener('click', toggleLanguage);
+    
+    function toggleLanguage() {
+      currentLanguage = currentLanguage === 'en' ? 'zh' : 'en';
+      updateContent();
+    }
+    
+    function updateContent() {
+      const content = {
+        en: {
+          tagline: "Global Alcohol Supply Chain",
+          heroTitle: "Flowing Excellence in Every Drop",
+          heroText: "Connecting the world's finest distilleries and vineyards with the markets that crave them. Authentic. Efficient. Steady.",
+          heroButton: "Explore Our Portfolio",
+          nav: ['Philosophy', 'Service', 'Portfolio', 'Brands', 'Clients', 'AI Consultant'],
+          aboutLabel: "Our Philosophy",
+          aboutTitle: "The Art of",
+          aboutTitleItalic: "Seamless Logistics",
+          aboutP1: "At STEADY STREAM, we believe that the journey of a bottle is as important as its contents. From the rolling hills of Bordeaux to the bustling nightlife of Shanghai, we ensure integrity in every step of the supply chain.",
+          aboutP2: "We specialize in end-to-end solutions for wines, spirits, and beverages, combining traditional care with modern efficiency.",
+          teamLabel: "Organization",
+          teamTitle: "Service Architecture",
+          teamSubtitle: "Our team is structured to ensure precision at every stage of the supply chain.",
+          // Pillar 1: Global Sourcing
+          pillar1Role: "The Hunters",
+          pillar1Title: "Global Sourcing",
+          pillar1Description: "A network of sommeliers and buyers stationed in key regions (France, Scotland, Chile) to secure allocations and verify authenticity.",
+          pillar1Features: ["Origin Verification", "Exclusive Allocations", "Quality Control"],
+          // Pillar 2: Operations Hub
+          pillar2Role: "The Architects",
+          pillar2Title: "Operations Hub",
+          pillar2Description: "Our logistics control tower managing cold-chain integrity, warehousing, and inventory rotation with military precision.",
+          pillar2Features: ["Cold Chain Logic", "Inventory Mgmt", "Global Freight"],
+          // Pillar 3: Compliance Bureau
+          pillar3Role: "The Guardians",
+          pillar3Title: "Compliance Bureau",
+          pillar3Description: "Navigating the complex landscape of customs, excise duties, and import regulations to ensure zero-delay clearance.",
+          pillar3Features: ["Customs Clearance", "Regulatory Advise", "Label Compliance"],
+          // Pillar 4: Market Growth
+          pillar4Role: "The Catalysts",
+          pillar4Title: "Market Growth",
+          pillar4Description: "Connecting brands with the right channels—from high-end HoReCa to mass retail networks across Asia.",
+          pillar4Features: ["Channel Strategy", "Brand Activation", "Data Analytics"],
+          portfolioLabel: "Our Expertise",
+          portfolioTitle: "Curated Supply Chain",
+          partnersBrandsTitle: "Our Trusted Brands",
+          partnersClientsTitle: "Distinguished Clients",
+          partnersClientsSubtitle: "SERVING GLOBAL MARKETS",
+          contactLabel: "AI Concierge",
+          contactTitle: "Ask Our Supply Chain Consultant",
+          contactSubtitle: "Powered by Gemini, our AI assistant can answer questions about our logistics, sourcing capabilities, and service regions.",
+          contactPlaceholder: "Ex: Do you source wines from Bordeaux?",
+          footerAddress: [
+            "Building B, No. 22 Nanbin Road,",
+            "Nan'an District,",
+            "Chongqing, China"
+          ],
+          footerExplore: "Explore",
+          footerContact: "Contact",
+          footerNewsletter: "Newsletter",
+          footerEmailPlaceholder: "Your Email",
+          footerJoin: "Join",
+          footerRights: "All Rights Reserved.",
+          footerPrivacy: "Privacy",
+          footerTerms: "Terms"
+        },
+        zh: {
+          tagline: "全球酒水供应链服务",
+          heroTitle: "稳流致远，品质如一",
+          heroText: "链接全球顶级酒庄与酿造厂，直达渴望卓越的市场。真实，高效，稳健。",
+          heroButton: "探索我们的业务",
+          nav: ['品牌哲学', '服务架构', '业务范畴', '合作品牌', '尊贵客户', '智能顾问'],
+          aboutLabel: "品牌哲学",
+          aboutTitle: "无缝物流的",
+          aboutTitleItalic: "艺术之道",
+          aboutP1: "在 STEADY STREAM，我们坚信瓶中佳酿的旅程与其内涵同样重要。从波尔多的起伏山丘到上海的繁华夜色，我们确保供应链每一个环节的完整与纯正。",
+          aboutP2: "我们专注于葡萄酒、烈酒及饮品的全链路解决方案，将传统的匠心呵护与现代的高效物流完美融合。",
+          teamLabel: "组织结构",
+          teamTitle: "核心服务架构",
+          teamSubtitle: "我们的团队架构旨在确保供应链每个阶段的精准执行。",
+          // Pillar 1: Global Sourcing
+          pillar1Role: "猎手团队",
+          pillar1Title: "全球采购",
+          pillar1Description: "在关键产区（法国、苏格兰、智利）部署品酒师与采购专家网络，确保配额获取与真伪验证。",
+          pillar1Features: ["产地验证", "独家配额", "品质控制"],
+          // Pillar 2: Operations Hub
+          pillar2Role: "架构师团队",
+          pillar2Title: "运营中心",
+          pillar2Description: "我们的物流控制塔以军事级精度管理冷链完整性、仓储与库存轮转。",
+          pillar2Features: ["冷链逻辑", "库存管理", "全球货运"],
+          // Pillar 3: Compliance Bureau
+          pillar3Role: "守护者团队",
+          pillar3Title: "合规部门",
+          pillar3Description: "驾驭复杂的海关、消费税与进口法规环境，确保零延迟清关。",
+          pillar3Features: ["海关清关", "法规咨询", "标签合规"],
+          // Pillar 4: Market Growth
+          pillar4Role: "催化剂团队",
+          pillar4Title: "市场拓展",
+          pillar4Description: "连接品牌与精准渠道——从高端酒店餐饮到亚洲大众零售网络。",
+          pillar4Features: ["渠道策略", "品牌激活", "数据分析"],
+          portfolioLabel: "专业领域",
+          portfolioTitle: "甄选供应链",
+          partnersBrandsTitle: "合作品牌",
+          partnersClientsTitle: "尊贵客户",
+          partnersClientsSubtitle: "服务全球市场",
+          contactLabel: "智能礼宾",
+          contactTitle: "咨询我们的供应链顾问",
+          contactSubtitle: "由 Gemini 驱动，我们的 AI 助手可为您解答关于物流、采购能力及服务区域的问题。",
+          contactPlaceholder: "例如：你们从波尔多采购葡萄酒吗？",
+          footerAddress: [
+            "中国 重庆市 南岸区",
+            "南滨路22号B座"
+          ],
+          footerExplore: "探索",
+          footerContact: "联系我们",
+          footerNewsletter: "订阅简报",
+          footerEmailPlaceholder: "您的邮箱",
+          footerJoin: "加入",
+          footerRights: "版权所有。",
+          footerPrivacy: "隐私政策",
+          footerTerms: "服务条款"
+        }
+      };
+      
+      const langContent = content[currentLanguage];
+      
+      // Update hero section
+      const tagline = document.querySelector('.tagline');
+      const heroTitle = document.querySelector('.hero-title');
+      const heroText = document.querySelector('.hero-text');
+      const heroButton = document.querySelector('.hero-button');
+      
+      if (tagline) tagline.textContent = langContent.tagline;
+      if (heroTitle) heroTitle.textContent = langContent.heroTitle;
+      if (heroText) heroText.textContent = langContent.heroText;
+      if (heroButton) heroButton.textContent = langContent.heroButton;
+      
+      // Update desktop navigation
+      const desktopNavLinks = document.querySelectorAll('.philosophy-link, .service-link, .portfolio-link, .brands-link, .clients-link, .contact-link');
+      desktopNavLinks.forEach((link, index) => {
+        link.textContent = langContent.nav[index];
+      });
+      
+      // Update mobile navigation
+      const mobileNavLinks = document.querySelectorAll('.mobile-philosophy-link, .mobile-service-link, .mobile-portfolio-link, .mobile-brands-link, .mobile-clients-link, .mobile-contact-link');
+      mobileNavLinks.forEach((link, index) => {
+        link.textContent = langContent.nav[index];
+      });
+      
+      // Update footer navigation
+      const footerLinks = document.querySelectorAll('.footer-philosophy-link, .footer-service-link, .footer-portfolio-link, .footer-brands-link, .footer-clients-link, .footer-contact-link');
+      footerLinks.forEach((link, index) => {
+        link.textContent = langContent.nav[index];
+      });
+      
+      // Update about section
+      const aboutLabel = document.querySelector('.about-label');
+      const aboutTitle = document.querySelector('.about-title');
+      const aboutP1 = document.querySelector('.about-p1');
+      const aboutP2 = document.querySelector('.about-p2');
+      
+      if (aboutLabel) aboutLabel.textContent = langContent.aboutLabel;
+      if (aboutTitle) aboutTitle.innerHTML = `${langContent.aboutTitle} <br/><span class="italic text-brand-gray">${langContent.aboutTitleItalic}</span>`;
+      if (aboutP1) aboutP1.textContent = langContent.aboutP1;
+      if (aboutP2) aboutP2.textContent = langContent.aboutP2;
+      
+      // Update team section
+      const teamSubtitle = document.querySelector('.team-subtitle');
+      const teamTitle = document.querySelector('.team-title');
+      const teamDescription = document.querySelector('.team-description');
+      
+      if (teamSubtitle) teamSubtitle.textContent = langContent.teamLabel;
+      if (teamTitle) teamTitle.textContent = langContent.teamTitle;
+      if (teamDescription) teamDescription.textContent = langContent.teamSubtitle;
+      
+      // Update team pillars section
+      const pillarRoles = document.querySelectorAll('.pillar-role');
+      const pillarTitles = document.querySelectorAll('.pillar-title');
+      const pillarDescriptions = document.querySelectorAll('.pillar-description');
+      const pillarFeatures = document.querySelectorAll('.pillar-feature');
+      
+      // Pillar 1
+      if (pillarRoles[0]) pillarRoles[0].textContent = langContent.pillar1Role;
+      if (pillarTitles[0]) pillarTitles[0].textContent = langContent.pillar1Title;
+      if (pillarDescriptions[0]) pillarDescriptions[0].textContent = langContent.pillar1Description;
+      if (pillarFeatures[0]) pillarFeatures[0].textContent = langContent.pillar1Features[0];
+      if (pillarFeatures[1]) pillarFeatures[1].textContent = langContent.pillar1Features[1];
+      if (pillarFeatures[2]) pillarFeatures[2].textContent = langContent.pillar1Features[2];
+      
+      // Pillar 2
+      if (pillarRoles[1]) pillarRoles[1].textContent = langContent.pillar2Role;
+      if (pillarTitles[1]) pillarTitles[1].textContent = langContent.pillar2Title;
+      if (pillarDescriptions[1]) pillarDescriptions[1].textContent = langContent.pillar2Description;
+      if (pillarFeatures[3]) pillarFeatures[3].textContent = langContent.pillar2Features[0];
+      if (pillarFeatures[4]) pillarFeatures[4].textContent = langContent.pillar2Features[1];
+      if (pillarFeatures[5]) pillarFeatures[5].textContent = langContent.pillar2Features[2];
+      
+      // Pillar 3
+      if (pillarRoles[2]) pillarRoles[2].textContent = langContent.pillar3Role;
+      if (pillarTitles[2]) pillarTitles[2].textContent = langContent.pillar3Title;
+      if (pillarDescriptions[2]) pillarDescriptions[2].textContent = langContent.pillar3Description;
+      if (pillarFeatures[6]) pillarFeatures[6].textContent = langContent.pillar3Features[0];
+      if (pillarFeatures[7]) pillarFeatures[7].textContent = langContent.pillar3Features[1];
+      if (pillarFeatures[8]) pillarFeatures[8].textContent = langContent.pillar3Features[2];
+      
+      // Pillar 4
+      if (pillarRoles[3]) pillarRoles[3].textContent = langContent.pillar4Role;
+      if (pillarTitles[3]) pillarTitles[3].textContent = langContent.pillar4Title;
+      if (pillarDescriptions[3]) pillarDescriptions[3].textContent = langContent.pillar4Description;
+      if (pillarFeatures[9]) pillarFeatures[9].textContent = langContent.pillar4Features[0];
+      if (pillarFeatures[10]) pillarFeatures[10].textContent = langContent.pillar4Features[1];
+      if (pillarFeatures[11]) pillarFeatures[11].textContent = langContent.pillar4Features[2];
+      
+      // Update portfolio section
+      const portfolioSubtitle = document.querySelector('.portfolio-subtitle');
+      const portfolioTitle = document.querySelector('.portfolio-title');
+      
+      if (portfolioSubtitle) portfolioSubtitle.textContent = langContent.portfolioLabel;
+      if (portfolioTitle) portfolioTitle.textContent = langContent.portfolioTitle;
+      
+      // Update partners section
+      const partnersTitle = document.querySelector('.partners-title');
+      const clientsTitle = document.querySelector('.clients-title');
+      const clientsSubtitle = document.querySelector('.clients-subtitle');
+      
+      if (partnersTitle) partnersTitle.textContent = langContent.partnersBrandsTitle;
+      if (clientsTitle) clientsTitle.textContent = langContent.partnersClientsTitle;
+      if (clientsSubtitle) clientsSubtitle.textContent = langContent.partnersClientsSubtitle;
+      
+      // Update contact section
+      const contactSubtitle = document.querySelector('.contact-subtitle');
+      const contactTitle = document.querySelector('.contact-title');
+      const contactDescription = document.querySelector('.contact-description');
+      const aiQuery = document.getElementById('ai-query');
+      
+      if (contactSubtitle) contactSubtitle.textContent = langContent.contactLabel;
+      if (contactTitle) contactTitle.textContent = langContent.contactTitle;
+      if (contactDescription) contactDescription.textContent = langContent.contactSubtitle;
+      if (aiQuery) aiQuery.placeholder = langContent.contactPlaceholder;
+      
+      // Update footer
+      const footerAddress = document.querySelector('footer address');
+      const footerExploreTitle = document.querySelector('.footer-explore-title');
+      const footerContactTitle = document.querySelector('.footer-contact-title');
+      const footerNewsletterTitle = document.querySelector('.footer-newsletter-title');
+      const footerEmailInput = document.querySelector('footer input[type="email"]');
+      const footerButton = document.querySelector('footer button');
+      const footerRights = document.querySelector('.footer-rights');
+      
+      if (footerAddress) footerAddress.innerHTML = langContent.footerAddress.map(line => `${line}<br/>`).join('');
+      if (footerExploreTitle) footerExploreTitle.textContent = langContent.footerExplore;
+      if (footerContactTitle) footerContactTitle.textContent = langContent.footerContact;
+      if (footerNewsletterTitle) footerNewsletterTitle.textContent = langContent.footerNewsletter;
+      if (footerEmailInput) footerEmailInput.placeholder = langContent.footerEmailPlaceholder;
+      if (footerButton) footerButton.textContent = langContent.footerJoin;
+      if (footerRights) footerRights.textContent = langContent.footerRights;
+      
+      document.querySelectorAll('.footer-privacy').forEach(el => el.textContent = langContent.footerPrivacy);
+      document.querySelectorAll('.footer-terms').forEach(el => el.textContent = langContent.footerTerms);
+      
+      // Update language toggle button text
+      const toggleText = currentLanguage === 'en' ? '中' : 'EN';
+      const mobileToggleText = currentLanguage === 'en' ? 'Switch to 中文' : '切换到英文';
+      const languageToggleDesktop = document.getElementById('language-toggle-desktop');
+      const languageToggleMobile = document.getElementById('language-toggle-mobile');
+      
+      if (languageToggleDesktop) languageToggleDesktop.textContent = toggleText;
+      if (languageToggleMobile) languageToggleMobile.textContent = mobileToggleText;
+    }
+    
+    // Smooth scroll to section
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    
+    // AI form functionality
+    const aiForm = document.getElementById('ai-form');
+    const aiQuery = document.getElementById('ai-query');
+    const aiSubmit = document.getElementById('ai-submit');
+    const aiResponse = document.getElementById('ai-response');
+    const responseText = document.getElementById('response-text');
+    const sendIcon = document.getElementById('send-icon');
+    const loadingSpinner = document.getElementById('loading-spinner');
+    
+    aiForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const query = aiQuery.value.trim();
+      if (!query) return;
+      
+      // Show loading state
+      sendIcon.classList.add('hidden');
+      loadingSpinner.classList.remove('hidden');
+      aiSubmit.disabled = true;
+      
+      try {
+        // Simulate AI response (in a real implementation, this would call an API)
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Sample responses based on query
+        let response = "I'm sorry, I can only answer questions about STEADY STREAM's supply chain services, logistics, and sourcing capabilities.";
+        
+        if (query.toLowerCase().includes('wine') || query.toLowerCase().includes('bordeaux')) {
+          response = "Yes, we have extensive sourcing relationships with vineyards in Bordeaux, Burgundy, and other major wine regions. Our team ensures provenance and quality control throughout the supply chain.";
+        } else if (query.toLowerCase().includes('spirit') || query.toLowerCase().includes('whisky')) {
+          response = "We source premium spirits from Scotland, Ireland, Japan, and the US. Our cold-chain logistics maintain optimal conditions for delicate spirits.";
+        } else if (query.toLowerCase().includes('logistic') || query.toLowerCase().includes('shipping')) {
+          response = "Our logistics network covers air, sea, and land transport with temperature-controlled containers and real-time tracking for complete visibility.";
+        } else if (query.toLowerCase().includes('china') || query.toLowerCase().includes('asia')) {
+          response = "We serve major markets across Asia including China, Japan, South Korea, and Southeast Asia with local compliance expertise and distribution networks.";
+        }
+        
+        responseText.textContent = response;
+        aiResponse.classList.remove('hidden');
+        
+      } catch (error) {
+        responseText.textContent = "I apologize, but I'm currently unable to process your request. Please try again later.";
+        aiResponse.classList.remove('hidden');
+      } finally {
+        // Reset loading state
+        sendIcon.classList.remove('hidden');
+        loadingSpinner.classList.add('hidden');
+        aiSubmit.disabled = false;
+        aiQuery.value = '';
+      }
+    });
+    
+    // Initialize the page
+    updateContent();
+  </script>
+</body>
+</html>
